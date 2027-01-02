@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informativa sulla Privacy — Urbano Udine</title>
+    <meta name="description" content="Informativa sulla privacy dell'app iOS Urbano Udine: orari offline delle linee bus urbane di Udine, gestione locale dei preferiti e gestione del consenso Google AdMob / UMP.">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --accent: #0E6B99;
+            --accent-soft: rgba(14, 107, 153, 0.12);
+            --bg: #F2F2F7;
+            --surface: #FFFFFF;
+            --surface-elevated: #F8FAFC;
+            --text: #111827;
+            --text-secondary: #4B5563;
+            --border: rgba(17, 24, 39, 0.10);
+            --shadow: 0 8px 30px rgba(14, 107, 153, 0.08);
+            --badge-bg: #E0F2FE;
+            --badge-text: #075985;
+            --notice-bg: #FFFBEB;
+            --notice-border: #F59E0B;
+            --notice-text: #92400E;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --accent: #3DB0DE;
+                --accent-soft: rgba(61, 176, 222, 0.16);
+                --bg: #000000;
+                --surface: #1C1C1E;
+                --surface-elevated: #242428;
+                --text: #F9FAFB;
+                --text-secondary: #A1A1AA;
+                --border: rgba(255, 255, 255, 0.12);
+                --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+                --badge-bg: rgba(61, 176, 222, 0.18);
+                --badge-text: #7DD3FC;
+                --notice-bg: rgba(245, 158, 11, 0.14);
+                --notice-border: #FBBF24;
+                --notice-text: #FDE68A;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: linear-gradient(135deg, #094D70 0%, #0E6B99 58%, #1582B5 100%);
+            color: #FFFFFF;
+            padding: 36px 20px 44px;
+        }
+
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            backdrop-filter: blur(8px);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.88);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            background: #FFFFFF;
+            color: #094D70;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+        }
+
+        .hero-meta {
+            margin: 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 820px;
+            margin: -22px auto 56px;
+            padding: 0 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--badge-text);
+            background: var(--badge-bg);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card h2 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .summary-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 28px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--text);
+        }
+
+        .card h3 {
+            margin: 20px 0 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .card p {
+            margin: 0 0 12px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .card p:last-child,
+        .card ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .card ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .card li strong {
+            color: var(--text);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .callout {
+            background: var(--accent-soft);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 14px 0;
+            font-size: 14.5px;
+            color: var(--text);
+        }
+
+        .contact-box {
+            background: var(--notice-bg);
+            border: 1px solid var(--notice-border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: 12px;
+            color: var(--notice-text);
+            font-size: 14.5px;
+        }
+
+        .contact-box code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13.5px;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.08);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .contact-box code {
+                background: rgba(255, 255, 255, 0.12);
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 4px;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--text);
+            font-weight: 700;
+            background: var(--surface-elevated);
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        .lang-section[hidden] {
+            display: none !important;
+        }
+
+        footer {
+            max-width: 820px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 22px 18px;
+            }
+            table, thead, tbody, tr, th, td {
+                display: block;
+            }
+            thead {
+                display: none;
+            }
+            tr {
+                padding: 10px 0;
+                border-bottom: 1px solid var(--border);
+            }
+            td {
+                border: 0;
+                padding: 3px 0;
+            }
+            td::before {
+                content: attr(data-label) ": ";
+                font-weight: 700;
+                color: var(--text);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="top-bar">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">UU</div>
+                    <div>
+                        <div class="brand-title">Urbano Udine</div>
+                        <div class="brand-sub" data-i18n-sub="it">Orari autobus urbani di Udine per iOS</div>
+                    </div>
+                </div>
+                <div class="lang-switch" role="group" aria-label="Selezione lingua / Language selection">
+                    <button type="button" class="lang-btn" id="btn-it" aria-pressed="true" onclick="setLanguage('it')">Italiano</button>
+                    <button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLanguage('en')">English</button>
+                </div>
+            </div>
+
+            <div class="lang-section" data-lang="it">
+                <h1>Informativa sulla Privacy</h1>
+                <p class="hero-meta">Ultimo aggiornamento: 2 gennaio 2027 · Applicazione iOS <strong>Urbano Udine</strong> (<code>com.francescoabbondo.urbanoudine</code>)</p>
+            </div>
+            <div class="lang-section" data-lang="en" hidden>
+                <h1>Privacy Policy</h1>
+                <p class="hero-meta">Last updated: January 2, 2027 · iOS App <strong>Urbano Udine</strong> (<code>com.francescoabbondo.urbanoudine</code>)</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== ITALIANO ==================== -->
+        <div class="lang-section" data-lang="it">
+            <section class="summary-grid" aria-label="Riepilogo rapido">
+                <div class="summary-card">
+                    <span class="summary-pill">Nessun account</span>
+                    <h2>Zero dati raccolti dallo sviluppatore</h2>
+                    <p>Non è richiesta alcuna registrazione e non trasmettiamo dati personali verso nostri server.</p>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-pill">Solo in locale</span>
+                    <h2>Preferiti salvati sul tuo iPhone</h2>
+                    <p>Le linee preferite restano esclusivamente sul dispositivo e vengono rimosse se disinstalli l'app.</p>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-pill">Consenso GDPR</span>
+                    <h2>Annunci Google AdMob + UMP</h2>
+                    <p>Puoi gestire o revocare le preferenze pubblicitarie in qualsiasi momento nelle Impostazioni dell'app.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>1. Chi siamo e natura dell'app</h2>
+                <p>
+                    <strong>Urbano Udine</strong> è un'applicazione iOS indipendente sviluppata da <strong>Francesco Abbondo</strong>, progettata per consultare rapidamente, anche in modalità offline, gli orari ufficiali in formato PDF delle linee urbane di autobus della città di Udine pubblicati da <strong>TPL FVG S.c.a.r.l. / Arriva Udine</strong>.
+                </p>
+                <p>
+                    Urbano Udine <strong>non è un'app ufficiale</strong> di TPL FVG S.c.a.r.l. né di Arriva Udine e non è affiliata, sponsorizzata o approvata dal gestore del trasporto pubblico locale. Tutti i documenti PDF degli orari sono inclusi a scopo informativo e rimangono di proprietà dei rispettivi titolari.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>2. Dati raccolti dallo sviluppatore</h2>
+                <p>
+                    Lo sviluppatore di Urbano Udine <strong>non raccoglie, non archivia e non condivide</strong> alcun dato personale identificativo dell'utente. In particolare:
+                </p>
+                <ul>
+                    <li><strong>Nessuna registrazione o account:</strong> l'app è utilizzabile immediatamente senza inserire nome, email, numero di telefono o credenziali.</li>
+                    <li><strong>Nessuna geolocalizzazione:</strong> l'app non richiede l'accesso alla posizione GPS del dispositivo.</li>
+                    <li><strong>Nessun server proprietario:</strong> non utilizziamo database remoti o strumenti proprietari di tracciamento comportamentale.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>3. Dati memorizzati localmente sul dispositivo</h2>
+                <p>
+                    Per offrire un accesso più rapido alle linee utilizzate più di frequente, l'app salva esclusivamente sul tuo dispositivo, tramite le API di sistema Apple <code>UserDefaults</code>, l'elenco degli identificativi delle linee contrassegnate come <strong>Preferiti</strong>.
+                </p>
+                <ul>
+                    <li>Questi dati non contengono informazioni personali e non lasciano mai il tuo dispositivo.</li>
+                    <li>Puoi modificare o azzerare i preferiti in qualsiasi momento direttamente nell'app oppure eliminando l'app dal dispositivo.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>4. Pubblicità e gestione del consenso (Google AdMob e Google UMP)</h2>
+                <p>
+                    Per mantenere Urbano Udine gratuita, l'app integra un banner pubblicitario tramite il servizio di terze parti <strong>Google AdMob</strong> (Google Mobile Ads SDK), fornito da Google LLC / Google Ireland Limited.
+                </p>
+                <p>
+                    In conformità al Regolamento Generale sulla Protezione dei Dati (<strong>GDPR</strong>) per gli utenti nello Spazio Economico Europeo (SEE), nel Regno Unito e in Svizzera, l'app utilizza <strong>Google User Messaging Platform (UMP)</strong> per richiedere e registrare il tuo consenso prima del caricamento degli annunci.
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Servizio di terze parti</th>
+                            <th>Finalità</th>
+                            <th>Tipologia di dati potenzialmente trattati da Google</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Servizio"><strong>Google AdMob</strong></td>
+                            <td data-label="Finalità">Erogazione banner pubblicitari, misurazione impressioni, prevenzione frodi</td>
+                            <td data-label="Dati">Indirizzo IP (posizione approssimativa), identificatori tecnici/pubblicitari del dispositivo (in base al consenso), dati diagnostici e interazioni con i banner</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Servizio"><strong>Google UMP</strong></td>
+                            <td data-label="Finalità">Raccolta, conservazione e aggiornamento del consenso GDPR</td>
+                            <td data-label="Dati">Stato delle preferenze di consenso memorizzato sul dispositivo secondo lo standard IAB TCF</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout">
+                    <strong>Come modificare o revocare il consenso in qualsiasi momento:</strong><br>
+                    Apri <strong>Urbano Udine</strong> → tocca l'icona <strong>ⓘ (Informazioni)</strong> in alto a destra → sezione <strong>Privacy e pubblicità</strong> → <strong>Preferenze privacy annunci</strong>.
+                </div>
+
+                <h3>Informative e strumenti ufficiali di Google</h3>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a></li>
+                    <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Come Google utilizza le informazioni provenienti da app e siti che usano i suoi servizi</a></li>
+                    <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Impostazioni annunci Google</a></li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>5. Collegamenti a servizi esterni</h2>
+                <p>
+                    Dalla schermata <em>Informazioni</em> e dal visualizzatore PDF, l'utente può scegliere volontariamente di aprire collegamenti esterni verso il sito ufficiale di TPL FVG (orari PDF aggiornati, mappa autobus in tempo reale, Travel Planner, contatti del Servizio Clienti, oggetti smarriti) oppure verso l'App Store di Apple.
+                </p>
+                <p>
+                    L'apertura di tali collegamenti avviene tramite Safari o le app di sistema del dispositivo ed è regolata esclusivamente dalle informative sulla privacy dei rispettivi fornitori (TPL FVG S.c.a.r.l. e Apple Inc.).
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>6. Tutela dei minori</h2>
+                <p>
+                    Urbano Udine è un'app di utilità generale per la mobilità urbana e non è rivolta specificamente a minori di 13 anni. Lo sviluppatore non raccoglie consapevolmente dati personali di minori. Se ritieni che siano stati trasmessi dati di un minore attraverso servizi terzi collegati, contattaci per ricevere assistenza.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>7. Diritti dell'utente (GDPR) e contatti</h2>
+                <p>
+                    Ai sensi degli articoli 15–22 del Regolamento (UE) 2016/679 (GDPR), hai diritto di accedere ai tuoi dati, richiederne la rettifica o la cancellazione, opporti al trattamento e revocare il consenso pubblicitario in qualsiasi momento (utilizzando il pannello <em>Preferenze privacy annunci</em> nell'app o contattando il fornitore pubblicitario Google).
+                </p>
+                <p>
+                    Per qualsiasi domanda su questa informativa sulla privacy o sull'app Urbano Udine, puoi contattare direttamente lo sviluppatore:
+                </p>
+                <div class="contact-box">
+                    <strong>Sviluppatore:</strong> Francesco Abbondo<br>
+                    <strong>Email di contatto:</strong> <code>privacy@example.com</code> <em>(sostituire con l'indirizzo email reale dello sviluppatore prima della pubblicazione online)</em>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>8. Modifiche alla presente informativa</h2>
+                <p>
+                    Questa informativa può essere aggiornata periodicamente in caso di evoluzioni tecniche dell'app o modifiche normative. La data di ultimo aggiornamento è sempre indicata in cima alla pagina.
+                </p>
+            </section>
+        </div>
+
+        <!-- ==================== ENGLISH ==================== -->
+        <div class="lang-section" data-lang="en" hidden>
+            <section class="summary-grid" aria-label="Quick summary">
+                <div class="summary-card">
+                    <span class="summary-pill">No account</span>
+                    <h2>Zero data collected by the developer</h2>
+                    <p>No registration is required and no personal data is sent to developer-controlled servers.</p>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-pill">On-device only</span>
+                    <h2>Favorites stored locally on your iPhone</h2>
+                    <p>Your favorite bus lines stay strictly on your device and are removed if you uninstall the app.</p>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-pill">GDPR Consent</span>
+                    <h2>Google AdMob + UMP</h2>
+                    <p>You can review or withdraw your advertising consent choices anytime inside the app settings.</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>1. Overview and Independent App Disclaimer</h2>
+                <p>
+                    <strong>Urbano Udine</strong> is an independent iOS application developed by <strong>Francesco Abbondo</strong>, designed to provide fast, offline-first access to the official urban bus PDF timetables of Udine published by <strong>TPL FVG S.c.a.r.l. / Arriva Udine</strong>.
+                </p>
+                <p>
+                    Urbano Udine is <strong>not an official app</strong> of TPL FVG S.c.a.r.l. or Arriva Udine and is not affiliated with, endorsed, or sponsored by the local public transit operator. Official PDF schedules are bundled for convenience and remain the property of their respective owners.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>2. Data Collected by the Developer</h2>
+                <p>
+                    The developer of Urbano Udine <strong>does not collect, store, or share</strong> any personally identifiable information. Specifically:
+                </p>
+                <ul>
+                    <li><strong>No accounts or sign-in:</strong> the app works immediately without asking for your name, email address, phone number, or credentials.</li>
+                    <li><strong>No location tracking:</strong> the app does not request access to your device's GPS location.</li>
+                    <li><strong>No proprietary servers:</strong> we do not operate remote user databases or custom analytics trackers.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>3. Data Stored Locally on Your Device</h2>
+                <p>
+                    To make your most used bus lines easy to reach, the app stores only your list of <strong>Favorite line IDs</strong> locally on your iPhone using Apple's standard <code>UserDefaults</code> storage.
+                </p>
+                <ul>
+                    <li>This preference contains no personal data and never leaves your device.</li>
+                    <li>You can change or clear favorites at any time within the app, or remove them completely by uninstalling the app.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>4. Advertising and Consent Management (Google AdMob &amp; UMP)</h2>
+                <p>
+                    To keep Urbano Udine free to use, the app displays a banner advertisement powered by <strong>Google AdMob</strong> (Google Mobile Ads SDK), provided by Google LLC / Google Ireland Limited.
+                </p>
+                <p>
+                    To comply with the EU General Data Protection Regulation (<strong>GDPR</strong>) for users in the European Economic Area (EEA), the United Kingdom, and Switzerland, the app uses <strong>Google User Messaging Platform (UMP)</strong> to request and manage your consent before loading ads.
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Third-Party Service</th>
+                            <th>Purpose</th>
+                            <th>Data Potentially Processed by Google</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Service"><strong>Google AdMob</strong></td>
+                            <td data-label="Purpose">Serving banner ads, ad measurement, fraud prevention</td>
+                            <td data-label="Data">IP address (approximate location), technical/advertising identifiers (depending on consent), crash/performance diagnostics, and ad interactions</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Service"><strong>Google UMP</strong></td>
+                            <td data-label="Purpose">Collecting, storing, and updating GDPR consent preferences</td>
+                            <td data-label="Data">Consent status stored on-device following the IAB TCF standard</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout">
+                    <strong>How to change or withdraw your consent at any time:</strong><br>
+                    Open <strong>Urbano Udine</strong> → tap the <strong>ⓘ (Informazioni)</strong> icon in the top-right corner → <strong>Privacy e pubblicità</strong> → <strong>Preferenze privacy annunci</strong>.
+                </div>
+
+                <h3>Official Google Privacy Resources</h3>
+                <ul>
+                    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+                    <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a></li>
+                    <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ad Settings</a></li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>5. External Links</h2>
+                <p>
+                    From the <em>Informazioni</em> screen and the PDF schedule viewer, you may optionally open external links to the official TPL FVG website (updated PDF schedules, real-time bus map, Travel Planner, Customer Care, lost &amp; found) or the Apple App Store.
+                </p>
+                <p>
+                    External links open in Safari or standard system apps and are governed solely by the privacy policies of their respective operators (TPL FVG S.c.a.r.l. and Apple Inc.).
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>6. Children's Privacy</h2>
+                <p>
+                    Urbano Udine is a general-audience public transit utility and is not directed to children under 13. The developer does not knowingly collect personal information from children.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>7. Your Rights (GDPR) &amp; Contact</h2>
+                <p>
+                    Under Articles 15–22 of Regulation (EU) 2016/679 (GDPR), you have the right to access, rectify, erase, or restrict processing of your personal data and to withdraw advertising consent at any time via <em>Informazioni → Preferenze privacy annunci</em> inside the app.
+                </p>
+                <p>
+                    If you have any questions about this Privacy Policy or Urbano Udine, please contact the developer:
+                </p>
+                <div class="contact-box">
+                    <strong>Developer:</strong> Francesco Abbondo<br>
+                    <strong>Contact Email:</strong> <code>privacy@example.com</code> <em>(replace with your real developer contact email before publishing online)</em>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>8. Changes to This Policy</h2>
+                <p>
+                    We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. The latest revision date is always shown at the top of this page.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <span class="lang-section" data-lang="it">© 2027 Francesco Abbondo · Urbano Udine · App indipendente per gli orari del trasporto urbano di Udine</span>
+        <span class="lang-section" data-lang="en" hidden>© 2027 Francesco Abbondo · Urbano Udine · Independent Udine urban bus timetables app</span>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            const isEn = lang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'it';
+            document.title = isEn
+                ? 'Privacy Policy — Urbano Udine'
+                : 'Informativa sulla Privacy — Urbano Udine';
+
+            document.querySelectorAll('.lang-section').forEach(function (el) {
+                el.hidden = el.getAttribute('data-lang') !== (isEn ? 'en' : 'it');
+            });
+
+            document.getElementById('btn-it').setAttribute('aria-pressed', String(!isEn));
+            document.getElementById('btn-en').setAttribute('aria-pressed', String(isEn));
+
+            const sub = document.querySelector('[data-i18n-sub]');
+            if (sub) {
+                sub.textContent = isEn
+                    ? 'Udine urban bus schedules for iOS'
+                    : 'Orari autobus urbani di Udine per iOS';
+            }
+        }
+    </script>
+</body>
+</html>
